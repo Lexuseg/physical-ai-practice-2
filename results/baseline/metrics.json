@@ -1,0 +1,12 @@
+{
+  "experiment": "baseline",
+  "change": "",
+  "command": "python3 train.py --exp_name baseline",
+  "seconds": 1202,
+  "mean_reward": 439.3887939453125,
+  "iterations": 1001,
+  "checkpoint": "model_1000.pt",
+  "sha256": "ed332769df05602a69123be0960af405dd0fd174381f49543440c5ac2d766eb1",
+  "num_envs": 64,
+  "device": "cpu"
+}

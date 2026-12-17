@@ -1,0 +1,12 @@
+{
+  "experiment": "max_iters_500",
+  "change": "",
+  "command": "python3 train.py --max_iters 500 --exp_name max_iters_500",
+  "seconds": 465,
+  "mean_reward": 377.3692932128906,
+  "iterations": 500,
+  "checkpoint": "model_499.pt",
+  "sha256": "50bce71a72cefce0b28064a22dd627f4ebf87206d2e0416d6d94649da75bc3ad",
+  "num_envs": 64,
+  "device": "cpu"
+}

@@ -1,0 +1,12 @@
+{
+  "experiment": "gripper_box_zero",
+  "change": "env_cfg.reward_config.scales.gripper_box = 0.0",
+  "command": "python3 train.py --exp_name gripper_box_zero",
+  "seconds": 1610,
+  "mean_reward": 81.73528289794922,
+  "iterations": 1001,
+  "checkpoint": "model_1000.pt",
+  "sha256": "856080562ae4b0c5d7448a0bf1ada35cad583cac3df1944147efaa4534c4f7b5",
+  "num_envs": 64,
+  "device": "cpu"
+}
