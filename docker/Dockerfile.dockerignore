@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!run.py
+!docker/
+!docker/*.py
+!docker/Dockerfile

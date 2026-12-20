@@ -1,0 +1,17 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 581.29",
+  "packages": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "rsl-rl-lib": "5.0.1",
+    "mujoco": "3.5.0",
+    "mujoco-mjx": "3.5.0",
+    "playground": "0.1.0",
+    "numpy": "2.2.6",
+    "brax": "0.13.0",
+    "tensordict": "0.10.0"
+  },
+  "source": "70ea0fe0e039846126bd0f87f38738b710a0d515"
+}

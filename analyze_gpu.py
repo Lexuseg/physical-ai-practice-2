@@ -1,4 +1,4 @@
-"""Проверка результатов Colab и построение графика для отчёта."""
+"""Проверка результатов Colab и Docker и построение графика для отчёта."""
 from pathlib import Path
 import csv
 import json
@@ -13,11 +13,12 @@ from matplotlib.ticker import MaxNLocator
 ROOT = Path(__file__).resolve().parent
 GPU = ROOT / 'gpu'
 EXPERIMENTS = [
-    ('baseline', 'Базовая модель', ''),
-    ('max_iters_500', '500 итераций', ''),
-    ('box_target_strong', 'Вес цели ×5', 'env_cfg.reward_config.scales.box_target = 40.0'),
-    ('qpos_strong', 'Вес исходной позы ×100', 'env_cfg.reward_config.scales.robot_target_qpos = 30.0'),
-    ('gripper_box_zero', 'Без награды за сближение', 'env_cfg.reward_config.scales.gripper_box = 0.0')
+    ('baseline', 'T4   /   Базовая модель', ''),
+    ('max_iters_500', 'T4   /   500 итераций', ''),
+    ('box_target_strong', 'T4   /   Вес цели ×5', 'env_cfg.reward_config.scales.box_target = 40.0'),
+    ('rtx_baseline', 'RTX 4050   /   Базовая модель', ''),
+    ('qpos_strong', 'RTX 4050   /   Вес исходной позы ×100', 'env_cfg.reward_config.scales.robot_target_qpos = 30.0'),
+    ('gripper_box_zero', 'RTX 4050   /   Без награды за сближение', 'env_cfg.reward_config.scales.gripper_box = 0.0')
 ]
 
 def read_rows(path):
@@ -32,7 +33,7 @@ def verify(name, change):
     source = 'colab.txt' if (path/'colab.txt').exists() else 'docker.txt'
     raw = (path/source).read_text(encoding='utf8')
     n = 500 if name == 'max_iters_500' else 1001
-    assert (m['experiment'], m['change'], m['iterations'], m['num_envs'], m['device']) == (name, change, n, 4096, 'cuda:0')
+    assert (m['experiment'], m['change'], m['iterations'], m['num_envs'], m['device']) == ('baseline' if name == 'rtx_baseline' else name, change, n, 4096, 'cuda:0')
     assert m['checkpoint'] == f'model_{n-1}.pt' and m['seconds'] > 0
     assert re.fullmatch('[a-f0-9]{64}', m['sha256']) and m['sha256'] in raw
     assert m['command'] in raw and change in raw
@@ -49,12 +50,22 @@ def verify(name, change):
     assert x == list(range(25,n-1,25))+[n-1]
     assert abs(m['mean_reward']-y[-1]) <= 0.0051
     assert all(math.isfinite(v) for v in y)
+    if source == 'docker.txt':
+        full = {int(row['iteration']):float(row['mean_reward']) for row in read_rows(path/'training.csv')}
+        assert abs(full[n-1] - m['mean_reward']) < 1e-5
+        tracks = read_rows(path/'trajectories.csv')
+        for row in episodes:
+            episode = [pt for pt in tracks if pt['seed'] == row['seed']]
+            assert len(episode)==int(row['steps'])+1
+            q = episode[-1]
+            dist = math.sqrt(sum((float(q[k])-float(q['target_'+k]))**2 for k in 'xyz'))
+            assert abs(dist-float(row['distance_m'])) < 1e-5
+            assert abs(max(float(pt['z']) for pt in episode)-float(row['max_z_m'])) < 1e-5
     for it, val in zip(x,y):
         if source == 'colab.txt':
             assert re.search(fr'Learning iteration {it}/{n}\s+\d+:\d+:\d+ Mean reward:\s*{val:.2f}',raw)
         else:
             assert f'Learning iteration {it}/{n}' in raw
-            full = {int(row['iteration']):float(row['mean_reward']) for row in read_rows(path/'training.csv')}
             assert abs(full[it] - val) < .0051
     for k in ['success', 'lifted', 'reached']:
         m[k] = sum(int(e[k]) for e in episodes)
@@ -66,12 +77,15 @@ def verify(name, change):
 def main():
     runs = [e for e in EXPERIMENTS if (GPU/e[0]/'metrics.json').exists()]
     data = [verify(name, change) for name,_,change in runs]
-    base = data[0][0]
+    table = {row[0]: entry[0] for row,entry in zip(runs, data)}
+    assert len(table)==len(EXPERIMENTS), 'Incomplete GPU results'
     with (GPU/'summary.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)
-        w.writerow(['experiment','change','command','mean_reward','delta_mean_reward','successes_out_of_10','delta_SR_pp','seconds','reached','lifted','median_cm','median_joint_excursion_rad'])
-        for m,*_ in data:
-            w.writerow([m['experiment'],m['change'] or '—',m['command'],round(m['mean_reward'],3),
+        w.writerow(['directory','control','experiment','change','command','mean_reward','delta_mean_reward','successes_out_of_10','delta_SR_pp','seconds','reached','lifted','median_cm','median_joint_excursion_rad'])
+        for (name, _, _), (m, *_) in zip(runs, data):
+            control = 'rtx_baseline' if (GPU/name/'docker.txt').exists() else 'baseline'
+            base = table[control]
+            w.writerow([name,control,m['experiment'],m['change'] or '—',m['command'],round(m['mean_reward'],3),
                         round(m['mean_reward']-base['mean_reward'],3),m['success'],10*(m['success']-base['success']),
                         m['seconds'],m['reached'],m['lifted'],round(m['median_cm'],3),round(m['motion_rad'],4)])
 
@@ -82,7 +96,7 @@ def main():
     fig.text(.028,1-.42/fig.get_figheight(),'PandaPickCube на GPU',fontsize=20,weight='bold')
     fig.text(.028,1-.90/fig.get_figheight(),'Награда при обучении',fontsize=13,weight='bold')
     fig.text(.62,1-.90/fig.get_figheight(),'Расстояние от куба до цели, см',fontsize=13,weight='bold')
-    ymax=max(12,1.10*max(100*float(r['distance_m']) for _,_,_,eps in data for r in eps))
+
     for i,((m,x,y,eps),(_,title,_)) in enumerate(zip(data,runs)):
         a,b=axes[i]
         a.set_title(title,loc='left',fontsize=11,weight='bold')
@@ -93,7 +107,7 @@ def main():
         b.axhline(5,ls='--',color='#087651',lw=1)
         b.scatter(range(1,11),[float(r['distance_m'])*100 for r in eps],s=32,
                   c=['#067259' if int(r['success']) else '#bf492e' for r in eps])
-        b.set_ylim(-.9,ymax)
+        b.set_ylim(-.5, max(14 if i < 3 else 50,1.07*max(float(r['distance_m'])*100 for r in eps)))
         b.set_xticks(range(1,11))
         for axis in (a,b):
             axis.spines[:].set_visible(False)
@@ -103,7 +117,7 @@ def main():
             axis.set_axisbelow(True)
     axes[-1,0].set_xlabel('Индекс итерации')
     axes[-1,1].set_xlabel('Эпизод')
-    fig.text(.028,.02,'Слева шкала награды своя для каждого опыта. Справа зелёные точки показывают успех (< 5 см), красные — промах.',fontsize=10)
+    fig.text(.028,.02,'Шкалы зависят от опыта. Зелёная точка — успех (< 5 см), красная — промах.',fontsize=10)
     fig.savefig(GPU/'comparison.png',dpi=150)
     print('Validated runs:',len(data),'episodes:',len(data)*10)
 

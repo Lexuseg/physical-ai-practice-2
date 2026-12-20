@@ -1,4 +1,7 @@
-﻿experiment,change,command,mean_reward,delta_mean_reward,successes_out_of_10,delta_SR_pp,seconds,reached,lifted,median_cm,median_joint_excursion_rad
-baseline,—,python3 train.py --exp_name baseline,1408.218,0.0,9,0,4522,10,10,0.939,0.7977
-max_iters_500,—,python3 train.py --max_iters 500 --exp_name max_iters_500,1237.452,-170.766,8,-10,2241,9,10,2.777,0.9053
-box_target_strong,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --exp_name box_target_strong,3783.24,2375.022,9,0,4508,10,10,1.458,0.8495
+﻿directory,control,experiment,change,command,mean_reward,delta_mean_reward,successes_out_of_10,delta_SR_pp,seconds,reached,lifted,median_cm,median_joint_excursion_rad
+baseline,baseline,baseline,—,python3 train.py --exp_name baseline,1408.218,0.0,9,0,4522,10,10,0.939,0.7977
+max_iters_500,baseline,max_iters_500,—,python3 train.py --max_iters 500 --exp_name max_iters_500,1237.452,-170.766,8,-10,2241,9,10,2.777,0.9053
+box_target_strong,baseline,box_target_strong,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --exp_name box_target_strong,3783.24,2375.022,9,0,4508,10,10,1.458,0.8495
+rtx_baseline,rtx_baseline,baseline,—,python3 train.py --exp_name baseline,1419.171,0.0,10,0,6089,9,10,0.696,1.1062
+qpos_strong,rtx_baseline,qpos_strong,env_cfg.reward_config.scales.robot_target_qpos = 30.0,python3 train.py --exp_name qpos_strong,4539.134,3119.963,0,-100,2831,0,0,38.523,0.0293
+gripper_box_zero,rtx_baseline,gripper_box_zero,env_cfg.reward_config.scales.gripper_box = 0.0,python3 train.py --exp_name gripper_box_zero,82.192,-1336.979,0,-100,2785,0,0,38.523,0.03

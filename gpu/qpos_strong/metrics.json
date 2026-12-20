@@ -1,0 +1,12 @@
+{
+  "experiment": "qpos_strong",
+  "change": "env_cfg.reward_config.scales.robot_target_qpos = 30.0",
+  "command": "python3 train.py --exp_name qpos_strong",
+  "seconds": 2831,
+  "mean_reward": 4539.1337890625,
+  "iterations": 1001,
+  "checkpoint": "model_1000.pt",
+  "sha256": "5e602773400abadf23029beb4ff6af6aca2a0ec508887cc5a2ca19caa0bbc01f",
+  "num_envs": 4096,
+  "device": "cuda:0"
+}
