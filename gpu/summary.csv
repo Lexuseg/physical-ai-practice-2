@@ -1,0 +1,4 @@
+﻿experiment,change,command,mean_reward,delta_mean_reward,successes_out_of_10,delta_SR_pp,seconds,reached,lifted,median_cm,median_joint_excursion_rad
+baseline,—,python3 train.py --exp_name baseline,1408.218,0.0,9,0,4522,10,10,0.939,0.7977
+max_iters_500,—,python3 train.py --max_iters 500 --exp_name max_iters_500,1237.452,-170.766,8,-10,2241,9,10,2.777,0.9053
+box_target_strong,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --exp_name box_target_strong,3783.24,2375.022,9,0,4508,10,10,1.458,0.8495

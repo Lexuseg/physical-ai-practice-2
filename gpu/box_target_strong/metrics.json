@@ -1,0 +1,12 @@
+{
+  "experiment": "box_target_strong",
+  "change": "env_cfg.reward_config.scales.box_target = 40.0",
+  "command": "python3 train.py --exp_name box_target_strong",
+  "seconds": 4508,
+  "mean_reward": 3783.240234375,
+  "iterations": 1001,
+  "checkpoint": "model_1000.pt",
+  "sha256": "016fe60ee27b95f7e71f9ce910f11451b0ee7bd07b8cf471422b1a3cb44b55c8",
+  "num_envs": 4096,
+  "device": "cuda:0"
+}

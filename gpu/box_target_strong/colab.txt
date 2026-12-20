@@ -1,0 +1,142 @@
+python3 train.py --exp_name box_target_strong
+01:15:54 Устройство:       cuda:0
+01:15:54 Параллельных сред: 4096
+01:16:54                            Learning iteration 0/1001                            
+01:16:54 ETA: 15:00:19
+01:18:45                            Learning iteration 25/1001                           
+01:18:45 Mean reward: 387.06
+01:18:45 ETA: 01:42:45
+01:20:37                            Learning iteration 50/1001                           
+01:20:37 Mean reward: 486.76
+01:20:37 ETA: 01:25:34
+01:22:28                            Learning iteration 75/1001                           
+01:22:28 Mean reward: 570.25
+01:22:28 ETA: 01:18:23
+01:24:19                           Learning iteration 100/1001                           
+01:24:19 Mean reward: 659.23
+01:24:19 ETA: 01:13:50
+01:26:10                           Learning iteration 125/1001                           
+01:26:10 Mean reward: 723.69
+01:26:10 ETA: 01:10:22
+01:28:01                           Learning iteration 150/1001                           
+01:28:01 Mean reward: 748.03
+01:28:01 ETA: 01:07:26
+01:29:52                           Learning iteration 175/1001                           
+01:29:52 Mean reward: 816.46
+01:29:52 ETA: 01:04:47
+01:31:43                           Learning iteration 200/1001                           
+01:31:43 Mean reward: 812.52
+01:31:43 ETA: 01:02:21
+01:33:34                           Learning iteration 225/1001                           
+01:33:34 Mean reward: 857.55
+01:33:34 ETA: 01:00:02
+01:35:25                           Learning iteration 250/1001                           
+01:35:25 Mean reward: 896.90
+01:35:25 ETA: 00:57:49
+01:37:16                           Learning iteration 275/1001                           
+01:37:16 Mean reward: 898.82
+01:37:16 ETA: 00:55:40
+01:39:06                           Learning iteration 300/1001                           
+01:39:06 Mean reward: 929.99
+01:39:06 ETA: 00:53:34
+01:40:57                           Learning iteration 325/1001                           
+01:40:57 Mean reward: 957.67
+01:40:57 ETA: 00:51:31
+01:42:48                           Learning iteration 350/1001                           
+01:42:48 Mean reward: 987.67
+01:42:48 ETA: 00:49:29
+01:44:39                           Learning iteration 375/1001                           
+01:44:39 Mean reward: 1012.89
+01:44:39 ETA: 00:47:29
+01:46:30                           Learning iteration 400/1001                           
+01:46:30 Mean reward: 999.88
+01:46:30 ETA: 00:45:30
+01:48:21                           Learning iteration 425/1001                           
+01:48:21 Mean reward: 1014.36
+01:48:21 ETA: 00:43:32
+01:50:12                           Learning iteration 450/1001                           
+01:50:12 Mean reward: 1038.25
+01:50:12 ETA: 00:41:35
+01:52:03                           Learning iteration 475/1001                           
+01:52:03 Mean reward: 1011.49
+01:52:03 ETA: 00:39:38
+01:53:54                           Learning iteration 500/1001                           
+01:53:54 Mean reward: 1064.89
+01:53:54 ETA: 00:37:42
+01:55:45                           Learning iteration 525/1001                           
+01:55:45 Mean reward: 1037.39
+01:55:45 ETA: 00:35:47
+01:57:36                           Learning iteration 550/1001                           
+01:57:36 Mean reward: 1025.43
+01:57:36 ETA: 00:33:52
+01:59:27                           Learning iteration 575/1001                           
+01:59:27 Mean reward: 1076.66
+01:59:27 ETA: 00:31:57
+02:01:18                           Learning iteration 600/1001                           
+02:01:18 Mean reward: 1071.08
+02:01:18 ETA: 00:30:03
+02:03:09                           Learning iteration 625/1001                           
+02:03:09 Mean reward: 1041.07
+02:03:09 ETA: 00:28:09
+02:05:00                           Learning iteration 650/1001                           
+02:05:00 Mean reward: 1095.70
+02:05:00 ETA: 00:26:15
+02:06:52                           Learning iteration 675/1001                           
+02:06:52 Mean reward: 1082.45
+02:06:52 ETA: 00:24:22
+02:08:43                           Learning iteration 700/1001                           
+02:08:43 Mean reward: 1080.21
+02:08:43 ETA: 00:22:29
+02:10:34                           Learning iteration 725/1001                           
+02:10:34 Mean reward: 1135.67
+02:10:34 ETA: 00:20:36
+02:12:25                           Learning iteration 750/1001                           
+02:12:25 Mean reward: 1121.81
+02:12:25 ETA: 00:18:43
+02:14:17                           Learning iteration 775/1001                           
+02:14:17 Mean reward: 1133.73
+02:14:17 ETA: 00:16:50
+02:16:09                           Learning iteration 800/1001                           
+02:16:09 Mean reward: 1167.74
+02:16:09 ETA: 00:14:58
+02:18:00                           Learning iteration 825/1001                           
+02:18:00 Mean reward: 1162.39
+02:18:00 ETA: 00:13:05
+02:19:52                           Learning iteration 850/1001                           
+02:19:52 Mean reward: 1335.04
+02:19:52 ETA: 00:11:13
+02:21:44                           Learning iteration 875/1001                           
+02:21:44 Mean reward: 2012.27
+02:21:44 ETA: 00:09:21
+02:23:35                           Learning iteration 900/1001                           
+02:23:35 Mean reward: 2692.96
+02:23:35 ETA: 00:07:28
+02:25:27                           Learning iteration 925/1001                           
+02:25:27 Mean reward: 3290.04
+02:25:27 ETA: 00:05:36
+02:27:19                           Learning iteration 950/1001                           
+02:27:19 Mean reward: 3508.12
+02:27:19 ETA: 00:03:44
+02:29:11                           Learning iteration 975/1001                           
+02:29:11 Mean reward: 3807.12
+02:29:11 ETA: 00:01:52
+02:31:04                           Learning iteration 1000/1001                          
+02:31:04 Mean reward: 3783.24
+02:31:04 ETA: 00:00:00
+02:31:04 Обучение завершено за 4508 с (75.1 мин)
+{'experiment': 'box_target_strong', 'change': 'env_cfg.reward_config.scales.box_target = 40.0', 'command': 'python3 train.py --exp_name box_target_strong', 'seconds': 4508, 'mean_reward': 3783.240234375, 'iterations': 1001, 'checkpoint': 'model_1000.pt', 'sha256': '016fe60ee27b95f7e71f9ce910f11451b0ee7bd07b8cf471422b1a3cb44b55c8', 'num_envs': 4096, 'device': 'cuda:0'}
+python3 evaluate_policy.py --checkpoint logs/box_target_strong/model_1000.pt --episodes 10
+02:31:55 success rate = 9 /10
+episode,seed,steps,reached,lifted,success,distance_m,max_z_m,max_joint_delta_rad,reward
+1,42,150,1,1,1,0.004996314437565325,0.2744687497615814,1.0437277555465698,1429.4186154603958
+2,43,150,1,1,1,0.013015214611430334,0.4202147424221039,0.7046559453010559,1438.4450055360794
+3,44,150,1,1,1,0.023929895613427305,0.3574945628643036,1.0099645853042603,1381.7662211060524
+4,45,150,1,1,0,0.059539754538352155,0.2798447906970978,0.9967468976974487,1204.0440897345543
+5,46,150,1,1,1,0.02746719979103374,0.32365500926971436,0.7234640717506409,1427.4670873880386
+6,47,150,1,1,1,0.006354802399785504,0.3112216591835022,0.6246953010559082,1522.160464167595
+7,48,150,1,1,1,0.014338065834147562,0.34391260147094727,0.9026661515235901,1398.6651532053947
+8,49,150,1,1,1,0.046929051766449466,0.40460288524627686,0.9155949354171753,1266.822257757187
+9,50,150,1,1,1,0.014824774459266474,0.4055866599082947,0.764646053314209,1435.2102130055428
+10,51,150,1,1,1,0.010972503689643837,0.33623436093330383,0.7963340878486633,1495.0823586583138
+
+ГОТОВО box_target_strong mean_reward 3783.240234375 SR 9 /10 секунд 4508 /content/gpu_box_target_strong.zip
